@@ -630,219 +630,219 @@ void RunpidStraightNTo(double speed_limit, int aim, double err_1,
 }
 ////////////////////////////////////////////Time Based Code EWWW////////////////
 //直走到指定角度
-// void RunpidStraightN(double speed_limit, int aim,double err_1,double speed_limit2, int dec_point, int change_steps,int start_point,int outtime, double newgyro, int p_point)
-// {
+void RunpidStraightN(double speed_limit, int aim,double err_1,double speed_limit2, int dec_point, int change_steps,int start_point,int outtime, double newgyro, int p_point)
+{
 
-//   //PID参数
-//   double Kp = 0.22;  // 0.39
-//   double Ki = 0; // 0.001
-//   double Kd = 0.245; // 0.173
+  //PID参数
+  double Kp = 0.22;  // 0.39
+  double Ki = 0; // 0.001
+  double Kd = 0.245; // 0.173
 
-//   //选择PID参数
-//  switch (p_point) 
-// {
-//   case 0: break;
-//   ////////////////////////////////400 3.25 6M////////////////////////////////////////
-//   case 1:Kp = 0.15;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(100,2970,20,10,400,0,0,1800,0,1);(3050)
-//   case 2:Kp = 0.16;Ki = 0;Kd =0.1;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,2);
-//   case 3:Kp = 0.148;Ki = 0;Kd =0.11;break; //RunpidStraightNTo(65,1200,12,45,1000,0,0,1800,0,3);
-//   case 4:Kp = 0.09;Ki = 0;Kd =0.15;break;//RunpidStraightNTo(20,200,6,5,20,0,0,1800,0,4);
-//   case 5:Kp = 0.19;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(30,500,10,10,100,0,0,1800,0,5);
-//   case 6:Kp = 0.18;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(95,2970,20,10,100,0,0,1800,0,6);
-//   case 7:Kp = 0.14;Ki = 0;Kd =0.048;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,7);
-//   case 8:Kp = 0.121;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,8);
-//   case 9:Kp = 0.16;Ki = 0;Kd =0.1;break;//RunpidStraightNTo(60,900,10,15,150,0,0,1800,0,9);
-//   case 10:Kp = 0.16;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,10);
-//   case 11:Kp = 0.11;Ki = 0;Kd =0.18;break;//RunpidStraightNTo(30,300,10,0,0,0,0,1800,0,11);
-//   case 12:Kp = 0.11;Ki = 0;Kd =0.12;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,12);
-//   //////////////////////////////////257 4.125 4M/////////////////////////////////////////
-//   case 13:Kp = 0.16;Ki = 0;Kd =0.17;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,13);
-//   case 14:Kp = 0.141;Ki = 0;Kd =0.07;break; //RunpidStraightNTo(79,1600,15,78,1100,0,0,1500,0,14);
-//   case 15:Kp = 0.1198;Ki = 0;Kd =0.02;break; //RunpidStraightNTo(95,2970,20,10,100,0,0,1800,0,15);
-//   case 16:Kp = 0.11;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(50,800,10,10,120,0,0,1800,0,16);
-//   case 17:Kp = 0.18;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(30,500,10,10,100,0,0,1800,0,17);
-//   case 18:Kp = 0.15;Ki = 0;Kd =0.05;break; //RunpidStraightNTo(75,1250,12,25,200,0,0,1800,0,18);
-//   case 19:Kp = 0.23;Ki = 0;Kd =0.28;break; //RunpidStraightNTo(95,2600,20,10,100,0,0,1800,0,19);
-//   case 20:Kp = 0.13;Ki = 0;Kd =0.15;break; //RunpidStraightNTo(100,3000,20,56,2000,0,0,5000,0,20);
-//   case 21:Kp = 0.1355;Ki = 0;Kd =0.01;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,21);
-//   case 22:Kp = 0.1357;Ki = 0;Kd =0.03;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,22);
-//   case 23:Kp = 0.13;Ki = 0;Kd =0.065;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,23);
-//   case 24:Kp = 0.111;Ki = 0;Kd =0.1;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,24);
-//   case 25:Kp = 0.13;Ki = 0;Kd =0.06;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,25);
-//   case 26:Kp = 0.09;Ki = 0;Kd =0.02;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,26);
-//   case 27:Kp = 0.141;Ki = 0;Kd =0.03;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,27);
-//   case 28:Kp = 0.109;Ki = 0;Kd =0.001;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,28);
-//   case 29:Kp = 0.13;Ki = 0;Kd =0.04;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,29);
-//   case 30:Kp = 0.121;Ki = 0;Kd =0.03;break; //RunpidStraightNTo(79,1600,15,78,1100,0,0,1500,0,30);
-//   case 31:Kp = 0.137;Ki = 0;Kd =0.15;break; //RunpidStraightNTo(100,3000,20,56,2000,0,0,5000,0,20);
-//   ///////////////////////////////////////////342 4.125 6M//////////////////////////////////////////////////
-//   case 32:Kp = 0.13;Ki = 0;Kd =0.03;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,32);
-//   case 33:Kp = 0.08;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,33);
-//   case 34:Kp = 0.17;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,34);
-//   case 35:Kp = 0.11;Ki = 0;Kd =0.09;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,2);
-//   case 36:Kp = 0.17;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,36);
-//   case 37:Kp = 0.115;Ki = 0;Kd =0.09;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,37);
-//   case 38:Kp = 0.132;Ki = 0;Kd =0.01;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,38);
-//   case 39:Kp = 0.05;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,36);
+  //选择PID参数
+ switch (p_point) 
+{
+  case 0: break;
+  ////////////////////////////////400 3.25 6M////////////////////////////////////////
+  case 1:Kp = 0.15;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(100,2970,20,10,400,0,0,1800,0,1);(3050)
+  case 2:Kp = 0.16;Ki = 0;Kd =0.1;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,2);
+  case 3:Kp = 0.148;Ki = 0;Kd =0.11;break; //RunpidStraightNTo(65,1200,12,45,1000,0,0,1800,0,3);
+  case 4:Kp = 0.09;Ki = 0;Kd =0.15;break;//RunpidStraightNTo(20,200,6,5,20,0,0,1800,0,4);
+  case 5:Kp = 0.19;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(30,500,10,10,100,0,0,1800,0,5);
+  case 6:Kp = 0.18;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(95,2970,20,10,100,0,0,1800,0,6);
+  case 7:Kp = 0.14;Ki = 0;Kd =0.048;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,7);
+  case 8:Kp = 0.121;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,8);
+  case 9:Kp = 0.16;Ki = 0;Kd =0.1;break;//RunpidStraightNTo(60,900,10,15,150,0,0,1800,0,9);
+  case 10:Kp = 0.16;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,10);
+  case 11:Kp = 0.11;Ki = 0;Kd =0.18;break;//RunpidStraightNTo(30,300,10,0,0,0,0,1800,0,11);
+  case 12:Kp = 0.11;Ki = 0;Kd =0.12;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,12);
+  //////////////////////////////////257 4.125 4M/////////////////////////////////////////
+  case 13:Kp = 0.16;Ki = 0;Kd =0.17;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,13);
+  case 14:Kp = 0.141;Ki = 0;Kd =0.07;break; //RunpidStraightNTo(79,1600,15,78,1100,0,0,1500,0,14);
+  case 15:Kp = 0.1198;Ki = 0;Kd =0.02;break; //RunpidStraightNTo(95,2970,20,10,100,0,0,1800,0,15);
+  case 16:Kp = 0.11;Ki = 0;Kd =0.17;break; //RunpidStraightNTo(50,800,10,10,120,0,0,1800,0,16);
+  case 17:Kp = 0.18;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(30,500,10,10,100,0,0,1800,0,17);
+  case 18:Kp = 0.15;Ki = 0;Kd =0.05;break; //RunpidStraightNTo(75,1250,12,25,200,0,0,1800,0,18);
+  case 19:Kp = 0.23;Ki = 0;Kd =0.28;break; //RunpidStraightNTo(95,2600,20,10,100,0,0,1800,0,19);
+  case 20:Kp = 0.13;Ki = 0;Kd =0.15;break; //RunpidStraightNTo(100,3000,20,56,2000,0,0,5000,0,20);
+  case 21:Kp = 0.1355;Ki = 0;Kd =0.01;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,21);
+  case 22:Kp = 0.1357;Ki = 0;Kd =0.03;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,22);
+  case 23:Kp = 0.13;Ki = 0;Kd =0.065;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,23);
+  case 24:Kp = 0.111;Ki = 0;Kd =0.1;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,24);
+  case 25:Kp = 0.13;Ki = 0;Kd =0.06;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,25);
+  case 26:Kp = 0.09;Ki = 0;Kd =0.02;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,26);
+  case 27:Kp = 0.141;Ki = 0;Kd =0.03;break; // RunpidStraightNTo(79,1700,15,78,1100,0,0,1500,0,27);
+  case 28:Kp = 0.109;Ki = 0;Kd =0.001;break; //RunpidStraightNTo(100,2770,20,70,1970,0,0,4000,0,28);
+  case 29:Kp = 0.13;Ki = 0;Kd =0.04;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,29);
+  case 30:Kp = 0.121;Ki = 0;Kd =0.03;break; //RunpidStraightNTo(79,1600,15,78,1100,0,0,1500,0,30);
+  case 31:Kp = 0.137;Ki = 0;Kd =0.15;break; //RunpidStraightNTo(100,3000,20,56,2000,0,0,5000,0,20);
+  ///////////////////////////////////////////342 4.125 6M//////////////////////////////////////////////////
+  case 32:Kp = 0.13;Ki = 0;Kd =0.03;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,32);
+  case 33:Kp = 0.08;Ki = 0;Kd =0.3;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,33);
+  case 34:Kp = 0.17;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,34);
+  case 35:Kp = 0.11;Ki = 0;Kd =0.09;break;//RunpidStraightNTo(45,800,10,15,150,0,0,1800,0,2);
+  case 36:Kp = 0.17;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,36);
+  case 37:Kp = 0.115;Ki = 0;Kd =0.09;break; //RunpidStraightNTo(60,800,10,10,120,0,0,1800,0,37);
+  case 38:Kp = 0.132;Ki = 0;Kd =0.01;break; //RunpidStraightNTo(80,1800,10,65,1000,0,0,1000,0,38);
+  case 39:Kp = 0.05;Ki = 0;Kd =0.23;break; //RunpidStraightNTo(60,1000,20,6,60,0,0,1800,0,36);
 
-//   default:Kp = 0.1;Ki = 0;Kd =0;
-//   }
+  default:Kp = 0.1;Ki = 0;Kd =0;
+  }
 
-//  //其他参数
-//   double value_now = 0;
-//   double EI = 0, ED = 0;
-//   int sampletime = 10;
-//   double err_now = err_1+1;
-//   double err_last = 0;
-//   double max_v = speed_limit;
-//   double Kt = 0;
-//   double Ktv = 0;
-//   double value_now_L = 0;
-//   double value_last_L = 0;
-//   double value_now_R = 0;
-//   double value_last_R = 0;
-//   double outputL, outputR;
-//   double ET = 0;
-//   double ETV = 0;
-//   double sum_dec = 0;
-//   double K_gyro = 0.7;
-//   double angle_err = 0;
-//   double acc = 0.2;
+ //其他参数
+  double value_now = 0;
+  double EI = 0, ED = 0;
+  int sampletime = 10;
+  double err_now = err_1+1;
+  double err_last = 0;
+  double max_v = speed_limit;
+  double Kt = 0;
+  double Ktv = 0;
+  double value_now_L = 0;
+  double value_last_L = 0;
+  double value_now_R = 0;
+  double value_last_R = 0;
+  double outputL, outputR;
+  double ET = 0;
+  double ETV = 0;
+  double sum_dec = 0;
+  double K_gyro = 0.7;
+  double angle_err = 0;
+  double acc = 0.2;
 
-//   //计时器和马达复位
-//   LF.tare_position();
-//   RF.tare_position();
-//   T1.reset();
-//   T2.reset();
-//   T3.reset();
-//   T4.reset();
-//   TACC.reset();
-//   while (1) {
+  //计时器和马达复位
+  LF.tare_position();
+  RF.tare_position();
+  T1.reset();
+  T2.reset();
+  T3.reset();
+  T4.reset();
+  TACC.reset();
+  while (1) {
 
-//     //调试输出
-//     double vel_rpm = LF.get_actual_velocity();
-//     double vel_pct = vel_rpm / 200.0 * 100.0;  // convert to percentage
-//     printf("%.2f%%\n", vel_pct);
-//     max_v = acc * TACC.elapsed();
+    //调试输出
+    double vel_rpm = LF.get_actual_velocity();
+    double vel_pct = vel_rpm / 200.0 * 100.0;  // convert to percentage
+    printf("%.2f%%\n", vel_pct);
+    max_v = acc * TACC.elapsed();
 
-//     if (TACC.elapsed() > 500)
-//       max_v = speed_limit;
+    if (TACC.elapsed() > 500)
+      max_v = speed_limit;
 
-//     //控制输出最大值
-//     if (max_v >= speed_limit) {
-//       max_v = speed_limit;
-//     }
+    //控制输出最大值
+    if (max_v >= speed_limit) {
+      max_v = speed_limit;
+    }
 
-//     //减速点输出控制
-//     if (dec_point != -1) {
-//       if (fabs(LF.get_position()) > dec_point) {
-//         max_v =
-//             speed_limit -
-//             (fabs(LF.get_position()) - dec_point) /
-//                 50.0;
-//         if (max_v < speed_limit2) {
-//           max_v = speed_limit2;
-//         }
-//       }
-//     }
+    //减速点输出控制
+    if (dec_point != -1) {
+      if (fabs(LF.get_position()) > dec_point) {
+        max_v =
+            speed_limit -
+            (fabs(LF.get_position()) - dec_point) /
+                50.0;
+        if (max_v < speed_limit2) {
+          max_v = speed_limit2;
+        }
+      }
+    }
 
-//     //线程控制
-//     if (change_steps != -1) {
-//       if (start_point <= fabs(value_now_L)) {
-//         steps = change_steps;
-//         change_steps = -1;
-//       }
-//     }
+    //线程控制
+    if (change_steps != -1) {
+      if (start_point <= fabs(value_now_L)) {
+        steps = change_steps;
+        change_steps = -1;
+      }
+    }
 
-//     //读取马达数值
-//     value_now = LF.get_position();
-//     if (T2.elapsed() > 100) {
-//       T2.reset();
-//       value_last_R = value_now_R;
-//       value_last_L = value_now_L;
-//       value_now_R = RF.get_position();
-//       value_now_L = LF.get_position();
-//       ETV = (value_now_R - value_last_R) - (value_now_L - value_last_L);
-//       ET = value_now_R - value_now_L;
-//       sum_dec += Ktv * ETV;
-//     }
+    //读取马达数值
+    value_now = LF.get_position();
+    if (T2.elapsed() > 100) {
+      T2.reset();
+      value_last_R = value_now_R;
+      value_last_L = value_now_L;
+      value_now_R = RF.get_position();
+      value_now_L = LF.get_position();
+      ETV = (value_now_R - value_last_R) - (value_now_L - value_last_L);
+      ET = value_now_R - value_now_L;
+      sum_dec += Ktv * ETV;
+    }
 
-//     //计算PID输出
-//     if (T3.elapsed() > sampletime) {
-//       T3.reset();
-//       EI = EI + err_now;
-//       err_last = err_now;
-//       err_now = aim - value_now;
-//       ED = err_now - err_last;
-//     }
+    //计算PID输出
+    if (T3.elapsed() > sampletime) {
+      T3.reset();
+      EI = EI + err_now;
+      err_last = err_now;
+      err_now = aim - value_now;
+      ED = err_now - err_last;
+    }
     
-//     if (fabs(err_now) > 100)
-//       EI = 0;
-//       outputL = Kp * err_now + Ki * EI + Kd * ED;
+    if (fabs(err_now) > 100)
+      EI = 0;
+      outputL = Kp * err_now + Ki * EI + Kd * ED;
     
-//     //限制最大输出
-//     if (fabs(outputL) > max_v)
-//       outputL = sgn(outputL) * max_v;
-//       angle_err = newgyro ;
+    //限制最大输出
+    if (fabs(outputL) > max_v)
+      outputL = sgn(outputL) * max_v;
+      angle_err = newgyro ;
     
-//     if (fabs(angle_err) < 1)   angle_err = 0;
-//     outputR = outputL - Kt * ET - Ktv * ETV - K_gyro * (angle_err);
+    if (fabs(angle_err) < 1)   angle_err = 0;
+    outputR = outputL - Kt * ET - Ktv * ETV - K_gyro * (angle_err);
     
-//     //限制输出
-//     if (outputL == 0){
-//       outputR = 0;
-//     }
+    //限制输出
+    if (outputL == 0){
+      outputR = 0;
+    }
 
-//     if(outputL>max_v){
-//       outputL=max_v;
-//     }
+    if(outputL>max_v){
+      outputL=max_v;
+    }
 
-//     if(outputR>max_v){
-//       outputR=max_v;
-//     }
+    if(outputR>max_v){
+      outputR=max_v;
+    }
 
-//     //输出
-//    // Spin left motors
-//   LF.move_velocity(outputL);
-//   LM.move_velocity(outputL);
-//   LB.move_velocity(outputL);
+    //输出
+   // Spin left motors
+  LF.move_velocity(outputL);
+  LM.move_velocity(outputL);
+  LB.move_velocity(outputL);
 
-// // Spin right motors
-//   RF.move_velocity(outputR);
-//   RM.move_velocity(outputR);
-//   RB.move_velocity(outputR);
+// Spin right motors
+  RF.move_velocity(outputR);
+  RM.move_velocity(outputR);
+  RB.move_velocity(outputR);
     
-//     pros::delay(sampletime);
+    pros::delay(sampletime);
   
-//       //判断停止条件
-//       if (fabs(err_now) < err_1|| T4.elapsed() >= outtime){
-//       // Stop left motors with coast
-//       LF.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       LF.move_velocity(0);
+      //判断停止条件
+      if (fabs(err_now) < err_1|| T4.elapsed() >= outtime){
+      // Stop left motors with coast
+      LF.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      LF.move_velocity(0);
 
-//       LM.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       LM.move_velocity(0);
+      LM.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      LM.move_velocity(0);
 
-//       LB.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       LB.move_velocity(0);
+      LB.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      LB.move_velocity(0);
 
-//       // Stop right motors with coast
-//       RF.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       RF.move_velocity(0);
+      // Stop right motors with coast
+      RF.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      RF.move_velocity(0);
 
-//       RM.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       RM.move_velocity(0);
+      RM.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      RM.move_velocity(0);
 
-//       RB.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-//       RB.move_velocity(0);
-//         break;
-//     }
+      RB.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+      RB.move_velocity(0);
+        break;
+    }
     
-//   }
+  }
 
-//   //底盘马达全停
-//   BaseMotorStop(1);
-// }
+  //底盘马达全停
+  BaseMotorStop(1);
+}
 
 //直走到指定角度漂移
 //arcturns
@@ -1598,88 +1598,88 @@ float right_voltage_scaling(float drive_output, float heading_output){
 //////////////////////////////////////////////////////////////////////////////
 
 
-// void drive_to_pose(double X_target, double Y_target, double angle_target, double lead, double setback, double drive_min_speed, double drive_max_speed, 
-// double heading_max_speed, double drive_settle_error, double drive_settle_time, double drive_timeout, double drive_starti, double heading_starti, int p_point){
+void drive_to_pose(double X_target, double Y_target, double angle_target, double lead, double setback, double drive_min_speed, double drive_max_speed, 
+double heading_max_speed, double drive_settle_error, double drive_settle_time, double drive_timeout, double drive_starti, double heading_starti, int p_point){
 
-// double drive_kp=0.1;
-// double drive_ki=0;
-// double drive_kd=0.1;
-// double heading_kp=0.1;
-// double heading_ki=0;
-// double heading_kd=0.1;
+double drive_kp=0.1;
+double drive_ki=0;
+double drive_kd=0.1;
+double heading_kp=0.1;
+double heading_ki=0;
+double heading_kd=0.1;
 
-// //选择PID参数
-// switch (p_point) 
-// {
-//     case 0: break;
-//     case 1:drive_kp = 0.15;drive_ki = 0;drive_kd =0.12;heading_kp = 0.1;heading_ki = 0.01;heading_kd = 0.1;break; 
-//     case 2:drive_kp = 0.45;drive_ki = 0.001;drive_kd =1;heading_kp = 0.4;heading_ki = 0;heading_kd = 0.2;break; 
-//     case 3:drive_kp = 2.8;drive_ki = 0;drive_kd =1;heading_kp = 1.8;heading_ki = 0;heading_kd = 0.8;break;//drive_to_point(0, 30, 50, 100, 40, 1, 200, 1500,0, 0, 5, 0, 0);(50,约为两个个地垫)
-//     case 4:drive_kp = 2;drive_ki = 0.001;drive_kd =0;heading_kp = 1.5;heading_ki = 0.001;heading_kd = 0;break; 
-//     default:drive_kp = 0.15;drive_ki = 0;drive_kd =0.12;heading_kp = 0.01;heading_ki = 0.01;heading_kd = 0.01;
-//  }
+//选择PID参数
+switch (p_point) 
+{
+    case 0: break;
+    case 1:drive_kp = 0.15;drive_ki = 0;drive_kd =0.12;heading_kp = 0.1;heading_ki = 0.01;heading_kd = 0.1;break; 
+    case 2:drive_kp = 0.45;drive_ki = 0.001;drive_kd =1;heading_kp = 0.4;heading_ki = 0;heading_kd = 0.2;break; 
+    case 3:drive_kp = 2.8;drive_ki = 0;drive_kd =1;heading_kp = 1.8;heading_ki = 0;heading_kd = 0.8;break;//drive_to_point(0, 30, 50, 100, 40, 1, 200, 1500,0, 0, 5, 0, 0);(50,约为两个个地垫)
+    case 4:drive_kp = 2;drive_ki = 0.001;drive_kd =0;heading_kp = 1.5;heading_ki = 0.001;heading_kd = 0;break; 
+    default:drive_kp = 0.15;drive_ki = 0;drive_kd =0.12;heading_kp = 0.01;heading_ki = 0.01;heading_kd = 0.01;
+ }
 
-//  //计算目标距离和PID
-//  double target_distance = hypot(X_target-X_position, Y_target-Y_position);
-//  PID drivePID(target_distance, drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
-//  PID headingPID(to_deg(atan2(X_target-X_position, Y_target-Y_position))-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
-//  bool line_settled = is_line_settled(X_target, Y_target, angle_target, X_position, Y_position);
-//  bool prev_line_settled = line_settled;
-//  bool crossed_center_line = false;
-//  bool center_line_side = is_line_settled(X_target, Y_target, angle_target+90, X_position, Y_position);
-//  bool prev_center_line_side = center_line_side;
+ //计算目标距离和PID
+ double target_distance = hypot(X_target-X_position, Y_target-Y_position);
+ PID drivePID(target_distance, drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
+ PID headingPID(to_deg(atan2(X_target-X_position, Y_target-Y_position))-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
+ bool line_settled = is_line_settled(X_target, Y_target, angle_target, X_position, Y_position);
+ bool prev_line_settled = line_settled;
+ bool crossed_center_line = false;
+ bool center_line_side = is_line_settled(X_target, Y_target, angle_target+90, X_position, Y_position);
+ bool prev_center_line_side = center_line_side;
 
-//  //循环直到到达目标且调整到正确姿态
-//  while(!drivePID.is_settled()){
-//    line_settled = is_line_settled(X_target, Y_target, angle_target, X_position, Y_position);
-//    if(line_settled && !prev_line_settled){ break; }
-//     prev_line_settled = line_settled;
+ //循环直到到达目标且调整到正确姿态
+ while(!drivePID.is_settled()){
+   line_settled = is_line_settled(X_target, Y_target, angle_target, X_position, Y_position);
+   if(line_settled && !prev_line_settled){ break; }
+    prev_line_settled = line_settled;
 
-//    center_line_side = is_line_settled(X_target, Y_target, angle_target+90, X_position, Y_position);
-//    if(center_line_side != prev_center_line_side){
-//       crossed_center_line = true;
-//     }
+   center_line_side = is_line_settled(X_target, Y_target, angle_target+90, X_position, Y_position);
+   if(center_line_side != prev_center_line_side){
+      crossed_center_line = true;
+    }
 
-//    target_distance = hypot(X_target-X_position, Y_target-Y_position);
+   target_distance = hypot(X_target-X_position, Y_target-Y_position);
 
-//   //计算胡萝卜点
-//    float carrot_X = X_target - sin(to_rad(angle_target)) * (lead * target_distance + setback);
-//    float carrot_Y = Y_target - cos(to_rad(angle_target)) * (lead * target_distance + setback);
+  //计算胡萝卜点
+   float carrot_X = X_target - sin(to_rad(angle_target)) * (lead * target_distance + setback);
+   float carrot_Y = Y_target - cos(to_rad(angle_target)) * (lead * target_distance + setback);
 
-//   //计算朝向误差和路程误差
-//    float drive_error = hypot(carrot_X - X_position, carrot_Y - Y_position);
-//    float heading_error = reduce_negative_180_to_180(to_deg(atan2(carrot_X - X_position,carrot_Y - Y_position))-get_absolute_heading());
+  //计算朝向误差和路程误差
+   float drive_error = hypot(carrot_X - X_position, carrot_Y - Y_position);
+   float heading_error = reduce_negative_180_to_180(to_deg(atan2(carrot_X - X_position,carrot_Y - Y_position))-get_absolute_heading());
 
-//    if(drive_error<drive_settle_error || crossed_center_line || drive_error < setback){
-//       heading_error = reduce_negative_180_to_180(angle_target-get_absolute_heading()); 
-//       drive_error = target_distance;
-//    }
+   if(drive_error<drive_settle_error || crossed_center_line || drive_error < setback){
+      heading_error = reduce_negative_180_to_180(angle_target-get_absolute_heading()); 
+      drive_error = target_distance;
+   }
 
-//   //计算输出
-//    float drive_output = drivePID.compute(drive_error);
-//    float heading_scale_factor = cos(to_rad(heading_error));
-//    drive_output*=heading_scale_factor;
-//    heading_error = reduce_negative_90_to_90(heading_error);
-//    float heading_output = headingPID.compute(heading_error);
+  //计算输出
+   float drive_output = drivePID.compute(drive_error);
+   float heading_scale_factor = cos(to_rad(heading_error));
+   drive_output*=heading_scale_factor;
+   heading_error = reduce_negative_90_to_90(heading_error);
+   float heading_output = headingPID.compute(heading_error);
 
-//    drive_output = clamp(drive_output, -fabs(heading_scale_factor)*drive_max_speed, fabs(heading_scale_factor)*drive_max_speed);
-//    heading_output = clamp(heading_output, -heading_max_speed, heading_max_speed);
+   drive_output = clamp(drive_output, -fabs(heading_scale_factor)*drive_max_speed, fabs(heading_scale_factor)*drive_max_speed);
+   heading_output = clamp(heading_output, -heading_max_speed, heading_max_speed);
 
-//    drive_output = clamp_min_voltage(drive_output, drive_min_speed);
+   drive_output = clamp_min_voltage(drive_output, drive_min_speed);
 
-//    //控制输出
-//    LeftMotor1.spin(vex::directionType::fwd, left_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
-//    RightMotor1.spin(vex::directionType::fwd, right_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
-//    LeftMotor2.spin(vex::directionType::fwd,left_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
-//    RightMotor2.spin(vex::directionType::fwd, right_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
-//    LeftMotor3.spin(vex::directionType::fwd, left_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
-//    RightMotor3.spin(vex::directionType::fwd, right_voltage_scaling(drive_output, heading_output), voltageUnits::volt);
+   //控制输出
+  LF.move(drive_output);   // Left Front
+    RF.move(-drive_output);   // Right Front
+    LM.move(drive_output);   // Left Middle
+    RM.move(-drive_output);   // Right Middle
+    LB.move(drive_output);   // Left Back
+    RB.move(-drive_output);   // Right Back
 
-//    sleep(10);
+   delay(1000);
 
-//  }
+ }
 
-// }
+}
 
 
 ///////////////////////////////////////////////////////////////
@@ -1713,31 +1713,30 @@ switch (p_point)
     default:drive_kp = 0.15;drive_ki = 0;drive_kd =0.12;heading_kp = 0.01;heading_ki = 0.01;heading_kd = 0.01;
 
 }
-
-// void kalmanTask(void* param) {
-//     KalmanFilter2D kf(0.01); // 10ms loop
-//     while (true) {
-//         // 1. Predict
-//         kf.predict();
-
-//         // 2. Read odometry
-//         double x_pos = (readLeft() + readRight()) / 2.0;
-//         double x_vel = (readLeft() - readRight()) / 2.0;
-//         double y_pos = readBack();
-//         double y_vel = 0; // optional
-
-//         Vector4d measurement;
-//         measurement << x_pos, x_vel, y_pos, y_vel;
-
-//         // 3. Update Kalman filter (only for state tracking)
-//         kf.update(measurement);
-
-//         // 4. Optional: print or log filtered position
-//         Vector2d filtered_pos = kf.getPosition();
-//         pros::lcd::print(0, "Filtered XY: %.2f, %.2f", filtered_pos(0), filtered_pos(1));
-
-//         pros::delay(10); // 10ms loop
-//     }
-// }
-
 }
+
+void kalmanTask(void* param) {
+    KalmanFilter2D kf(0.01); // 10ms loop
+    while (true) {
+        // 1. Predict
+        kf.predict();
+
+        // 2. Read odometry
+        double x_pos = (readLeft() + readRight()) / 2.0;
+        double x_vel = (readLeft() - readRight()) / 2.0;
+        double y_pos = readBack();
+        double y_vel = 0; // optional
+
+        Vector4d measurement;
+        measurement << x_pos, x_vel, y_pos, y_vel;
+
+        // 3. Update Kalman filter (only for state tracking)
+        kf.update(measurement);
+
+        // 4. Optional: print or log filtered position
+        Vector2d filtered_pos = kf.getPosition();
+        pros::lcd::print(0, "Filtered XY: %.2f, %.2f", filtered_pos(0), filtered_pos(1));
+
+        pros::delay(10); // 10ms loop
+    }
+  }

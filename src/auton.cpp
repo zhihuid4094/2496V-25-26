@@ -36,7 +36,129 @@ void autonomous() {
 //111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
 
   if (atn == 0) {
-    //97 skills
+
+    //75 skills
+      park.set_value(true);
+    pto.set_value(true);
+    Lintake.move(127);
+    Rintake.move(-127);
+  RunpidStraightNTo(100,950,100,10,400,0,0,2000,0,39);
+  delay(100);
+  TurnVolpidNTo(100, 90, 1, 500,37);
+  delay(25);
+  scraper.set_value(true);
+  delay(100);
+  RunpidStraightNTo(40,580,40,10,800,0,0,1000,0,39);
+  //1st scraper
+  delay(900);
+  RunpidStraightNTo(40,200,40,10,800,0,0,200,0,39);
+  delay(100);
+  RunpidStraightNTo(100,-500,100,10,400,0,0,1200,0,39);
+  delay(25);
+  scraper.set_value(false);
+  TurnVolpidNTo(100, 0, 1, 500,37);
+  Lintake.move(0);
+    Rintake.move(0);
+  RunpidStraightNTo(100,400,100,10,400,0,0,1200,0,39);
+  delay(50);
+  TurnVolpidNTo(100, -90, 1, 500,37);
+  RunpidStraightNTo(100,2700,100,60,400,0,0,4000,0,39);
+  TurnVolpidNTo(100, -25, 1, 500,37);
+  RunpidStraightNTo(100,-420,100,30,400,0,0,4000,0,39);
+  TurnVolpidNTo(100, -90, 1, 500,37);
+  Lintake.move(127);
+    Rintake.move(-127);
+  RunpidStraightNTo(100,-500,100,30,400,0,0,800,0,39);
+  pto.set_value(false);
+  //1st scoring
+  delay(1900);
+  TurnVolpidNTo(100, -92, 1, 500,37);
+  scraper.set_value(true);
+  delay(50);
+  pto.set_value(true);
+  RunpidStraightNTo(40,1400,40,30,400,0,0,1700,0,39);
+  //2nd loader
+  delay(800);
+  RunpidStraightNTo(40,100,40,10,800,0,0,200,0,39);
+  delay(100);
+  TurnVolpidNTo(100, -87, 1, 500,37);
+  RunpidStraightNTo(100,-1300,100,30,400,0,0,1500,0,39);
+  scraper.set_value(false);
+  pto.set_value(false);
+  //2nd scoring
+  delay(1900);
+  RunpidStraightNTo(100,350,100,30,400,0,0,4000,0,39);
+  TurnVolpidNTo(100, -180, 1, 500,37);
+  RunpidStraightNTo(100,3230,100,60,400,0,0,4000,0,39);
+  delay(100);
+  TurnVolpidNTo(100, -88, 1, 500,37);
+  scraper.set_value(true);
+  pto.set_value(true);
+  RunpidStraightNTo(40,1300,40,10,400,0,0,1700,0,39);
+  //3rd loader
+  delay(800);
+  RunpidStraightNTo(40,100,40,10,800,0,0,200,0,39);
+  delay(100);
+  scraper.set_value(false);
+  TurnVolpidNTo(100, -92, 1, 500,37);
+  RunpidStraightNTo(100,-500,100,10,400,0,0,1700,0,39);
+  TurnVolpidNTo(100, -180, 1, 500,37);
+  Lintake.move(0);
+  Rintake.move(0);
+  RunpidStraightNTo(40,650,40,10,400,0,0,1300,0,39);
+  RunpidStraightNTo(40,-100,40,10,400,0,0,500,0,39);
+  TurnVolpidNTo(100, 90, 1, 500,37);
+  RunpidStraightNTo(100,2800,100,60,400,0,0,4000,0,39);
+  TurnVolpidNTo(100, 145, 1, 500,37);
+  RunpidStraightNTo(100,-500,100,60,400,0,0,800,0,39);
+  TurnVolpidNTo(100, 89, 1, 500,37);
+  RunpidStraightNTo(100,-500,100,60,400,0,0,800,0,39);
+  Lintake.move(127);
+    Rintake.move(-127);
+  pto.set_value(false);
+  //3rd scoring
+  delay(1900);
+  scraper.set_value(true);
+  pto.set_value(true);
+  TurnVolpidNTo(100, 89, 1, 500,37);
+  RunpidStraightNTo(40,1390,40,30,400,0,0,1700,0,39);
+  //4th loader
+  delay(800);
+  RunpidStraightNTo(40,200,40,10,800,0,0,200,0,39);
+  delay(100);
+  TurnVolpidNTo(100, 91, 1, 500,37);
+  RunpidStraightNTo(100,-1250,100,60,400,0,0,2000,0,39);
+  pto.set_value(false);
+  //4th scoring
+  delay(1900);
+  scraper.set_value(false);
+  RunpidStraightNTo(100,550,100,60,400,0,0,2000,0,39);
+  TurnVolpidNTo(100, -45, 1, 500,37);
+  pto.set_value(true);
+  RunpidStraightNTo(40,1600,40,30,400,0,0,2000,0,39);
+  delay(300);
+  TurnVolpidNTo(100, 135, 1, 1000,37);
+  lift.set_value(true);
+  RunpidStraightNTo(100,-630,100,60,400,0,0,2000,0,39);
+  pto.set_value(false);
+  //mid goal
+  delay(1000);
+  RunpidStraightNTo(100,800,100,60,400,0,0,2000,0,39);
+  TurnVolpidNTo(100, 90, 1, 500,37);
+  //park
+  lift.set_value(false);
+  RunpidStraightNTo(100,600,100,60,400,0,0,2000,0,39);
+  RunpidStraightNTo(100,380,100,60,400,0,0,2000,-120,39);
+  RunpidStraightNTo(100,600,100,60,400,0,0,1000,0,39);
+  RunpidStraightNTo(100,-200,100,30,400,0,0,500,0,39);
+  scraper.set_value(true);
+  RunpidStraightNTo(100,1700,100,30,400,0,0,2000,0,39);
+  scraper.set_value(false);
+  Lintake.move(127);
+  Rintake.move(-127);
+
+//backup plan
+   //97 skills
   //   descore.set_value(true);
   //   park.set_value(true);
   //   pto.set_value(true);
@@ -185,134 +307,9 @@ void autonomous() {
   //   Lintake.move(127);
   //   Rintake.move(-127);
 
-  
-
-
     // RunpidStraightNTo(100,730,100,60,400,0,0,4000,0,39);
     // TurnVolpidNTo(100, 78, 1, 500,37);
     // RunpidStraightNTo(100,5000,100,60,400,0,0,5000,0,39);
-
-    //75 skills
-      park.set_value(true);
-    pto.set_value(true);
-    Lintake.move(127);
-    Rintake.move(-127);
-  RunpidStraightNTo(100,950,100,10,400,0,0,2000,0,39);
-  delay(100);
-  TurnVolpidNTo(100, 90, 1, 500,37);
-  delay(25);
-  scraper.set_value(true);
-  delay(100);
-  RunpidStraightNTo(40,580,40,10,800,0,0,1000,0,39);
-  //1st scraper
-  delay(900);
-  RunpidStraightNTo(40,200,40,10,800,0,0,200,0,39);
-  delay(100);
-  RunpidStraightNTo(100,-500,100,10,400,0,0,1200,0,39);
-  delay(25);
-  scraper.set_value(false);
-  TurnVolpidNTo(100, 0, 1, 500,37);
-  Lintake.move(0);
-    Rintake.move(0);
-  RunpidStraightNTo(100,400,100,10,400,0,0,1200,0,39);
-  delay(50);
-  TurnVolpidNTo(100, -90, 1, 500,37);
-  RunpidStraightNTo(100,2700,100,60,400,0,0,4000,0,39);
-  TurnVolpidNTo(100, -25, 1, 500,37);
-  RunpidStraightNTo(100,-420,100,30,400,0,0,4000,0,39);
-  TurnVolpidNTo(100, -90, 1, 500,37);
-  Lintake.move(127);
-    Rintake.move(-127);
-  RunpidStraightNTo(100,-500,100,30,400,0,0,800,0,39);
-  pto.set_value(false);
-  //1st scoring
-  delay(1900);
-  TurnVolpidNTo(100, -92, 1, 500,37);
-  scraper.set_value(true);
-  delay(50);
-  pto.set_value(true);
-  RunpidStraightNTo(40,1400,40,30,400,0,0,1700,0,39);
-  //2nd loader
-  delay(800);
-  RunpidStraightNTo(40,100,40,10,800,0,0,200,0,39);
-  delay(100);
-  TurnVolpidNTo(100, -87, 1, 500,37);
-  RunpidStraightNTo(100,-1300,100,30,400,0,0,1500,0,39);
-  scraper.set_value(false);
-  pto.set_value(false);
-  //2nd scoring
-  delay(1900);
-  RunpidStraightNTo(100,350,100,30,400,0,0,4000,0,39);
-  TurnVolpidNTo(100, -180, 1, 500,37);
-  RunpidStraightNTo(100,3230,100,60,400,0,0,4000,0,39);
-  delay(100);
-  TurnVolpidNTo(100, -88, 1, 500,37);
-  scraper.set_value(true);
-  pto.set_value(true);
-  RunpidStraightNTo(40,1300,40,10,400,0,0,1700,0,39);
-  //3rd loader
-  delay(800);
-  RunpidStraightNTo(40,100,40,10,800,0,0,200,0,39);
-  delay(100);
-  scraper.set_value(false);
-  TurnVolpidNTo(100, -92, 1, 500,37);
-  RunpidStraightNTo(100,-500,100,10,400,0,0,1700,0,39);
-  TurnVolpidNTo(100, -180, 1, 500,37);
-  Lintake.move(0);
-  Rintake.move(0);
-  RunpidStraightNTo(40,650,40,10,400,0,0,1300,0,39);
-  RunpidStraightNTo(40,-100,40,10,400,0,0,500,0,39);
-  TurnVolpidNTo(100, 90, 1, 500,37);
-  RunpidStraightNTo(100,2800,100,60,400,0,0,4000,0,39);
-  TurnVolpidNTo(100, 145, 1, 500,37);
-  RunpidStraightNTo(100,-500,100,60,400,0,0,800,0,39);
-  TurnVolpidNTo(100, 89, 1, 500,37);
-  RunpidStraightNTo(100,-500,100,60,400,0,0,800,0,39);
-  Lintake.move(127);
-    Rintake.move(-127);
-  pto.set_value(false);
-  //3rd scoring
-  delay(1900);
-  scraper.set_value(true);
-  pto.set_value(true);
-  TurnVolpidNTo(100, 89, 1, 500,37);
-  RunpidStraightNTo(40,1390,40,30,400,0,0,1700,0,39);
-  //4th loader
-  delay(800);
-  RunpidStraightNTo(40,200,40,10,800,0,0,200,0,39);
-  delay(100);
-  TurnVolpidNTo(100, 91, 1, 500,37);
-  RunpidStraightNTo(100,-1250,100,60,400,0,0,2000,0,39);
-  pto.set_value(false);
-  //4th scoring
-  delay(1900);
-  scraper.set_value(false);
-  RunpidStraightNTo(100,550,100,60,400,0,0,2000,0,39);
-  TurnVolpidNTo(100, -45, 1, 500,37);
-  pto.set_value(true);
-  RunpidStraightNTo(40,1600,40,30,400,0,0,2000,0,39);
-  delay(300);
-  TurnVolpidNTo(100, 135, 1, 1000,37);
-  lift.set_value(true);
-  RunpidStraightNTo(100,-630,100,60,400,0,0,2000,0,39);
-  pto.set_value(false);
-  //mid goal
-  delay(1000);
-  RunpidStraightNTo(100,800,100,60,400,0,0,2000,0,39);
-  TurnVolpidNTo(100, 90, 1, 500,37);
-  //park
-  lift.set_value(false);
-  RunpidStraightNTo(100,600,100,60,400,0,0,2000,0,39);
-  RunpidStraightNTo(100,380,100,60,400,0,0,2000,-120,39);
-  RunpidStraightNTo(100,600,100,60,400,0,0,1000,0,39);
-  RunpidStraightNTo(100,-200,100,30,400,0,0,500,0,39);
-  scraper.set_value(true);
-  RunpidStraightNTo(100,1700,100,30,400,0,0,2000,0,39);
-  scraper.set_value(false);
-  Lintake.move(127);
-  Rintake.move(-127);
-
-
 
 
 
@@ -326,50 +323,7 @@ void autonomous() {
  
 
   else if (atn == 1) {
-    //left mid 3+4
-    //field 1&2
-    // park.set_value(true);
-    // pto.set_value(true);
-    // Lintake.move(127);
-    // Rintake.move(-127);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,2000,0,39);
-    // RunpidStraightNTo(100,250,30,60,400,0,0,2000,-40,39);
-    // RunpidStraightNTo(100,200,40,60,400,0,0,2000,0,39);
-    // lift.set_value(true);
-    // TurnVolpidNTo(100, -131, 1, 500,36);
-    // RunpidStraightNTo(100,-490,40,60,400,0,0,2000,0,39);
-    // pto.set_value(false);
-    // delay(1200);
-    // pto.set_value(true);
-    // lift.set_value(false);
-    // RunpidStraightNTo(100,1570,30,30,400,0,0,4000,0,39);//1600
-    // TurnVolpidNTo(100,179 , 1, 300,37);
-    // scraper.set_value(true);
-    // delay(100);
-    // RunpidStraightNTo(60,500,20,60,400,0,0,1000,0,39);//
-    // delay(100);
-
-    // RunpidStraightNTo(100,150,100,60,400,0,0,800,0,39);//200
-    // delay(100);
-    // RunpidStraightNTo(100,-1100,40,60,400,0,0,2000,0,39);
-    // pto.set_value(false);
-    // delay(1100);
-    // Lintake.move(0);
-    // Rintake.move(0);
-    // imu.set_rotation(0);
-    // descore.set_value(false);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,500,0,39);
-    // TurnVolpidNTo(100, 60, 1, 500,36);
-    // RunpidStraightNTo(100,-380,40,60,400,0,0,500,0,39);//-250, -30
-    // TurnVolpidNTo(100, 0, 1, 500,36);
-    // RunpidStraightNTo(100,-1000,40,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, 15, 1, 500,36);
-
     //3+4 long goal first
-
-    //field 1&2
-    //field 2 notes:
-    // - queue 23: 1. middle goal hits a bit to the left(not fixed) 2. timeout(fixed)
      park.set_value(true);
     pto.set_value(true);
     Lintake.move(127);
@@ -413,44 +367,6 @@ void autonomous() {
     TurnVolpidNTo(100, 183, 1, 500,36); ////descore up and ready
     RunpidStraightNTo(70,-940,40,60,400,0,0,2000,0,39);
     TurnVolpidNTo(100, -160, 1, 500,36);
-
-    //  descore.set_value(true);
-    //  RunpidStraightNTo(100,800,40,60,400,0,0,500,0,39);
-    //  TurnVolpidNTo(100, 30, 1, 500,36);
-    // RunpidStraightNTo(100,-470,40,60,400,0,0,2000,0,39);
-    //field 1 tbt///////////////////////////////////////////////////
-    // park.set_value(true);
-    // pto.set_value(true);
-    // Lintake.move(127);
-    // Rintake.move(-127);
-    // RunpidStraightNTo(100,300,40,60,400,0,0,2000,0,39);
-    // RunpidStraightNTo(100,250,30,60,400,0,0,2000,-40,39);
-    // RunpidStraightNTo(100,220,40,60,400,0,0,2000,0,39);
-    // lift.set_value(true);
-    // TurnVolpidNTo(100, -130, 1, 500,36);
-    // RunpidStraightNTo(100,-450,40,60,400,0,0,2000,0,39);
-    // pto.set_value(false);
-    // delay(500);
-    // pto.set_value(true);
-    // lift.set_value(false);
-    // RunpidStraightNTo(100,1470,30,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, 179, 1, 2000,37);
-    // scraper.set_value(true);
-    // delay(300);
-    // RunpidStraightNTo(60,500,20,60,400,0,0,1000,0,39);
-    // delay(100);
-    // RunpidStraightNTo(100,320,100,60,400,0,0,800,0,39);
-    // delay(300);
-    // RunpidStraightNTo(100,-1100,40,60,400,0,0,2000,0,39);
-    // pto.set_value(false);
-    // delay(1500);
-    // imu.set_rotation(0);
-    // descore.set_value(false);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,500,0,39);
-    // TurnVolpidNTo(100, 60, 1, 2000,36);
-    // RunpidStraightNTo(100,-300,40,60,400,0,0,500,0,39);//-250, -30
-    // TurnVolpidNTo(100, 0, 1, 500,36);
-    // RunpidStraightNTo(100,-900,40,60,400,0,0,2000,0,39);
   }
   else if (atn == 2) { 
     //right low 3+4
@@ -477,48 +393,6 @@ void autonomous() {
   RunpidStraightNTo(40,1700,40,10,800,0,0,2000,0,39);
   Lintake.move(-127);
     Rintake.move(127);
-
-
-
-
-    // park.set_value(true);
-    // pto.set_value(true);
-    // Lintake.move(127);
-    // Rintake.move(-127);
-    // RunpidStraightNTo(100,580,40,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, 45, 1, 1000,36);
-    // RunpidStraightNTo(100,370,40,60,400,0,0,2000,0,39);
-    // RunpidStraightNTo(100,-45,40,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, -44, 1, 1000,36);
-    // RunpidStraightNTo(100,530,40,60,400,0,0,2000,0,39);
-    // Lintake.move(-127);
-    // Rintake.move(127);
-    // delay(800);
-    // pto.set_value(true);
-    // lift.set_value(false);
-    // Lintake.move(127);
-    // Rintake.move(-127);
-    // RunpidStraightNTo(100,-1820,70,40,400,0,0,2500,0,39);
-    // delay(50);
-    // TurnVolpidNTo(100, -179, 1, 1000,37);
-    // scraper.set_value(true);
-    // delay(50);
-    // RunpidStraightNTo(40,500,40,10,400,0,0,700,0,39);
-    // RunpidStraightNTo(100,200,100,10,400,0,0,300,0,39);
-    // TurnVolpidNTo(100, 180, 1, 1000,37);
-    // RunpidStraightNTo(100,-1100,40,10,400,0,0,2000,0,39);
-    // pto.set_value(false);
-    // delay(1000);
-    // Lintake.move(0);
-    // Rintake.move(0);
-    // imu.set_rotation(0);
-    // descore.set_value(false);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,500,0,39);
-    // TurnVolpidNTo(100, 60, 1, 500,36);
-    // RunpidStraightNTo(100,-370,40,60,400,0,0,500,0,39);//-250, -30
-    // TurnVolpidNTo(100, 0, 1, 500,36);
-    // RunpidStraightNTo(100,-1000,40,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, 15, 1, 500,36);
   }
 //9 ball blue right //////
   else if (atn == 3) { 
@@ -744,33 +618,33 @@ void autonomous() {
   
   else if (atn == 8){
     //4 ball rush left. LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
-    //  park.set_value(true);
-    // pto.set_value(true);
-    // Lintake.move(127);
-    // Rintake.move(-127);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,2000,0,39);
-    // RunpidStraightNTo(100,250,30,60,400,0,0,2000,-40,39);
-    // RunpidStraightNTo(100,210,40,60,400,0,0,2000,0,39);
-    // TurnVolpidNTo(100, -133, 1, 500,36);
-    // delay(25);
-    // RunpidStraightNTo(100,1105,30,60,400,0,0,2000,0,39);//1600
-    // delay(50);
-    // TurnVolpidNTo(100, 179, 1, 300,37);
-    // delay(25);
-    // RunpidStraightNTo(100,-1100,40,60,400,0,0,1500,0,39);
-    // pto.set_value(false);
-    // delay(1000);
-    // Lintake.move(0);
-    // Rintake.move(0);
-    // imu.set_rotation(0);
-    // descore.set_value(false);
-    // RunpidStraightNTo(100,400,40,60,400,0,0,500,0,39);
-    // TurnVolpidNTo(100, 60, 1, 500,36);
-    // RunpidStraightNTo(100,-380,40,60,400,0,0,500,0,39);//-250, -30
-    // TurnVolpidNTo(100, 0, 1, 500,36);
-    // RunpidStraightNTo(100,-1000,40,60,400,0,0,2000,0,39);
-    // scraper.set_value(true);
-    //  TurnVolpidNTo(100, 15, 1, 500,36);
+     park.set_value(true);
+    pto.set_value(true);
+    Lintake.move(127);
+    Rintake.move(-127);
+    RunpidStraightNTo(100,400,40,60,400,0,0,2000,0,39);
+    RunpidStraightNTo(100,250,30,60,400,0,0,2000,-40,39);
+    RunpidStraightNTo(100,210,40,60,400,0,0,2000,0,39);
+    TurnVolpidNTo(100, -133, 1, 500,36);
+    delay(25);
+    RunpidStraightNTo(100,1105,30,60,400,0,0,2000,0,39);//1600
+    delay(50);
+    TurnVolpidNTo(100, 179, 1, 300,37);
+    delay(25);
+    RunpidStraightNTo(100,-1100,40,60,400,0,0,1500,0,39);
+    pto.set_value(false);
+    delay(1000);
+    Lintake.move(0);
+    Rintake.move(0);
+    imu.set_rotation(0);
+    descore.set_value(false);
+    RunpidStraightNTo(100,400,40,60,400,0,0,500,0,39);
+    TurnVolpidNTo(100, 60, 1, 500,36);
+    RunpidStraightNTo(100,-380,40,60,400,0,0,500,0,39);//-250, -30
+    TurnVolpidNTo(100, 0, 1, 500,36);
+    RunpidStraightNTo(100,-1000,40,60,400,0,0,2000,0,39);
+    scraper.set_value(true);
+     TurnVolpidNTo(100, 15, 1, 500,36);
 
 
 
@@ -805,10 +679,7 @@ void autonomous() {
     scraper.set_value(true);
      TurnVolpidNTo(100, 30, 1, 500,36);
 
-//change
-
   }
-      //derrick was here
 }
 
 

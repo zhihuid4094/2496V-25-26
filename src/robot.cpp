@@ -72,9 +72,9 @@ pros::Motor Lintake (Lintake_PORT, pros::E_MOTOR_GEARSET_06, false);
 
 
 //sensors
-// pros::ADIEncoder encLeft ({{1, 1, 2}, false});
-// pros::ADIEncoder encRight ({{1, 3, 4}, false});
-// pros::ADIEncoder encMid ({{1, 5, 6}, false});
+pros::ADIEncoder encLeft ({{1, 1, 2}, false});
+pros::ADIEncoder encRight ({{1, 3, 4}, false});
+pros::ADIEncoder encMid ({{1, 5, 6}, false});
 
 pros::Imu imu (IMU_PORT);
 
@@ -173,12 +173,8 @@ Timer TAUTO66_3,TACC,FINISH;
 Timer TURN1,TURN2;
 
 //gps
-// #define X_OFFSET .225
-// #define Y_OFFSET .223
-// #define X_INITIAL 1.54
-// #define Y_INITIAL 1.14
-// #define HEADING_INITIAL 90
-// pros::Gps gps1(GPS_PORT, X_INITIAL, Y_INITIAL, HEADING_INITIAL, X_OFFSET, Y_OFFSET);
-// pros::c::gps_status_s_t gpsData;
-
-// pros::Vision vision (18);
+#define X_OFFSET .225
+#define Y_OFFSET .223
+#define X_INITIAL 1.54
+#define Y_INITIAL 1.14
+#define HEADING_INITIAL 90

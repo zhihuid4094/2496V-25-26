@@ -46,10 +46,6 @@ void initializePath() {
     path.push_back({1000, 1000});
     path.push_back({0, 1000});
     path.push_back({0, 0});
-
-
-    //path.push_back({2000, 500});
-    // Add more points as needed
 }
 
 // Function to precompute distances along the path
@@ -175,23 +171,23 @@ void computeWheelSpeeds(double curvature, double& leftSpeed, double& rightSpeed)
 void setMotorSpeeds(double leftSpeed, double rightSpeed) {
 // Convert speeds from mm/s to motor RPM if necessary
     // Assuming 200 RPM motors and wheel circumference of 320 mm (for 4" wheels)
-    // double wheelCircumference = 4.0 * 25.4 * M_PI; // 4-inch wheels
-    // double maxRPM = 600.0;
+    double wheelCircumference = 4.0 * 25.4 * M_PI; // 4-inch wheels
+    double maxRPM = 600.0;
 
-    // double leftRPM = (leftSpeed / wheelCircumference) * 60.0;
-    // double rightRPM = (rightSpeed / wheelCircumference) * 60.0;
+    double leftRPM = (leftSpeed / wheelCircumference) * 60.0;
+    double rightRPM = (rightSpeed / wheelCircumference) * 60.0;
 
-    // // Clamp RPM values to max motor RPM
-    // leftRPM = std::max(std::min(leftRPM, maxRPM), -maxRPM);
-    // rightRPM = std::max(std::min(rightRPM, maxRPM), -maxRPM);
+    // Clamp RPM values to max motor RPM
+    leftRPM = std::max(std::min(leftRPM, maxRPM), -maxRPM);
+    rightRPM = std::max(std::min(rightRPM, maxRPM), -maxRPM);
 
-    // // Set motor velocities
-    // LF.move_velocity(leftRPM);
-    // LM.move_velocity(leftRPM);
-    // LB.move_velocity(leftRPM);
-    // RF.move_velocity(rightRPM);
-    // RM.move_velocity(rightRPM);
-    // RB.move_velocity(rightRPM);
+    // Set motor velocities
+    LF.move_velocity(leftRPM);
+    LM.move_velocity(leftRPM);
+    LB.move_velocity(leftRPM);
+    RF.move_velocity(rightRPM);
+    RM.move_velocity(rightRPM);
+    RB.move_velocity(rightRPM);
 
     LF.move(leftSpeed);
     LM.move(leftSpeed);
@@ -232,7 +228,7 @@ void purePursuitController() {
 }
 
 
-//add motion tracking
+//add motion tracking**
 
 
 

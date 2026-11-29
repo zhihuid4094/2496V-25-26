@@ -1,5 +1,3 @@
-// basically run all of the code here (PID, auton, etc.)
-
 #include "main.h"
 #include "api.h"
 #include "auton.h"
@@ -69,18 +67,6 @@ void initialize() {
  * the robot is enabled, this task will exit.
  */
 void disabled() {}
-
-/**
- * Runs after initialize(), and before autonomous when connected to the Field
- * Management System or the VEX Competition Switch. This is intended for
- * competition-specific initialization routines, such as an autonomous selector
- * on the LCD.
- *
- * This task will exit when the robot is enabled and autonomous or opcontrol
- * starts.
- */
-
-
 
 int atn = 1;
 int ballColor = 2;

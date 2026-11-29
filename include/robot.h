@@ -339,8 +339,6 @@ extern void drive_to_point(float X_target, float Y_target, float drive_min_speed
 
 extern void drive_to_pose(double X_target, double Y_target, double angle_target, double lead, double setback, double drive_min_speed, double drive_max_speed, double heading_max_speed, double drive_settle_error, double drive_settle_time, double drive_timeout, double drive_starti, double heading_starti, int p_point);
 
-extern double initial_degree;
-
 extern double calculateAngleError(double targetAngle , double currentAngle);
 
 extern void UpDownencodeNTo(int pct=100, int degree=0,int err=2,int outtime=2000, int p_point=1);
